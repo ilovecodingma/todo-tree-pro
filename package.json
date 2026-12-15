@@ -1,0 +1,73 @@
+{
+  "name": "todo-tree-pro",
+  "displayName": "Todo Tree Pro",
+  "description": "Find TODO, FIXME, HACK, NOTE and BUG comments across your workspace, with priorities, a tree view and Markdown export.",
+  "version": "1.0.0",
+  "publisher": "ilovecodingma",
+  "repository": { "type": "git", "url": "https://github.com/ilovecodingma/todo-tree-pro.git" },
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "icon": "media/icon.png",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other", "Visualization"],
+  "keywords": ["todo", "fixme", "tree", "comments", "priority", "tasks", "report"],
+  "main": "./out/src/extension.js",
+  "activationEvents": ["onStartupFinished", "onView:todoTreePro.view"],
+  "contributes": {
+    "commands": [
+      { "command": "todoTreePro.refresh", "title": "Refresh", "category": "Todo Tree Pro", "icon": "$(refresh)" },
+      { "command": "todoTreePro.groupBy", "title": "Group By...", "category": "Todo Tree Pro", "icon": "$(list-tree)" },
+      { "command": "todoTreePro.export", "title": "Export Markdown Report (Pro)", "category": "Todo Tree Pro", "icon": "$(export)" },
+      { "command": "todoTreePro.activate", "title": "Activate License", "category": "Todo Tree Pro" }
+    ],
+    "views": {
+      "explorer": [
+        { "id": "todoTreePro.view", "name": "Todo Tree Pro" }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        { "command": "todoTreePro.refresh", "when": "view == todoTreePro.view", "group": "navigation@1" },
+        { "command": "todoTreePro.groupBy", "when": "view == todoTreePro.view", "group": "navigation@2" },
+        { "command": "todoTreePro.export", "when": "view == todoTreePro.view", "group": "navigation@3" }
+      ]
+    },
+    "configuration": {
+      "title": "Todo Tree Pro",
+      "properties": {
+        "todoTreePro.groupBy": {
+          "type": "string", "default": "file", "enum": ["file", "tag", "priority"],
+          "description": "How items are grouped in the tree. 'priority' requires Pro."
+        },
+        "todoTreePro.exclude": {
+          "type": "string", "default": "**/{node_modules,.git,out,dist,build,.venv,venv,__pycache__,coverage}/**",
+          "description": "Glob of files and folders that are not scanned."
+        },
+        "todoTreePro.maxFiles": {
+          "type": "number", "default": 5000, "minimum": 100,
+          "description": "Maximum number of files scanned."
+        },
+        "todoTreePro.maxFileSizeKb": {
+          "type": "number", "default": 512, "minimum": 16,
+          "description": "Files larger than this are skipped."
+        },
+        "todoTreePro.customTags": {
+          "type": "array", "items": { "type": "string" }, "default": [],
+          "description": "Pro: extra tag patterns as regular expression sources, for example \"REVIEW\" or \"OPT(?:IMIZE)?\"."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "test": "tsc -p . && mocha out/test/*.test.js",
+    "package": "vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "mocha": "^10.2.0",
+    "typescript": "^5.4.0"
+  }
+}

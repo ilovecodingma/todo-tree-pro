@@ -1,0 +1,8 @@
+END USER LICENSE AGREEMENT - Todo Tree Pro for Visual Studio Code
+1. Grant: single-user, non-transferable license to install and use on the licensee's own computers.
+2. Free and Pro: the free features work without a key; Pro features require a license key (offline activation, no network access).
+3. Restrictions: no redistribution, resale, reverse engineering of the license mechanism, or sharing of keys.
+4. Privacy: the extension makes no network calls and collects no telemetry.
+5. Warranty: provided "AS IS". Keep backups of your files; the author is not liable for data loss or indirect damages.
+6. Support: by e-mail; updates within the same major version are free.
+(Draft text - have it reviewed before publishing.)

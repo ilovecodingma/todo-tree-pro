@@ -1,0 +1,58 @@
+
+
+  parseLine
+    ✔ finds a plain TODO in a // comment
+    ✔ supports # and -- and <!-- comments
+    ✔ supports block comment star lines
+    ✔ ignores tags outside comments
+    ✔ requires word boundary
+    ✔ parses (p1) priority
+    ✔ parses bang priority
+    ✔ parses [high] style
+    ✔ treats non-priority brackets as assignee
+    ✔ combines priority and assignee
+    ✔ strips closing comment markers
+    ✔ reports tag column
+    ✔ maps words and bangs
+
+  scanText / custom tags
+    ✔ scans default tags with line numbers
+    ✔ custom tag patterns add tags
+    ✔ custom regex patterns work and invalid ones are reported
+    ✔ handles CRLF and skips very long lines
+    ✔ filters unscannable files
+
+  groupItems
+    ✔ groups by priority in order
+    ✔ falls back to file grouping for free users
+    ✔ groups by tag, biggest first
+    ✔ counts by priority
+
+  exportMarkdown
+    ✔ renders header, totals and tables
+    ✔ supports grouping by file
+    ✔ handles no items
+
+  license
+    ✔ matches the seller keygen output
+    ✔ validates, tolerant of case and whitespace
+    ✔ rejects invalid input
+
+
+  28 passing (8ms)
+
+== tsc -p . : exit 0, no errors
+extension.vsixmanifest
+[Content_Types].xml
+extension/readme.md
+extension/package.json
+extension/LICENSE.txt
+extension/changelog.md
+extension/media/icon.png
+extension/out/src/extension.js
+extension/out/src/core/types.js
+extension/out/src/core/parser.js
+extension/out/src/core/markdown.js
+extension/out/src/core/license.js
+extension/out/src/core/group.js
+== vsce package: OK
